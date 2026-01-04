@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  ml-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    env_file:
+      - .env
+    command: python -m uvicorn src.mlfitting.api:app --host 0.0.0.0 --port 8000
+
+

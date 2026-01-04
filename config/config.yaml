@@ -1,0 +1,39 @@
+# Configuration file for the ML project
+
+# Data paths
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  external_path: "data/external"
+
+# Model configuration
+model:
+  save_path: "models"
+  model_type: "sklearn"  # Options: sklearn, pytorch, tensorflow
+  hyperparameters:
+    random_state: 42
+    test_size: 0.2
+    validation_size: 0.1
+
+# Training configuration
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  early_stopping: true
+  patience: 10
+
+# Inference configuration
+inference:
+  batch_size: 64
+  use_gpu: false
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+
+
+
+
